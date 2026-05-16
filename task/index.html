@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive JS Showcase</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#07111f;
+      color:white;
+      padding:40px;
+      background-image:
+      radial-gradient(circle at top left,#13294b 0%,transparent 40%),
+      radial-gradient(circle at bottom right,#09243a 0%,transparent 40%);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:50px;
+      font-size:42px;
+      color:#fff;
+    }
+
+    .project{
+      margin-bottom:60px;
+    }
+
+    .project-title{
+      font-size:30px;
+      margin-bottom:25px;
+      color:#7ee7ff;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px;
+      padding:20px;
+      backdrop-filter:blur(10px);
+      transition:0.3s;
+      box-shadow:0 0 15px rgba(0,255,255,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-5px) scale(1.01);
+      box-shadow:0 0 25px rgba(0,255,255,0.2);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#7ee7ff;
+    }
+
+    pre{
+      background:#101c2d;
+      padding:15px;
+      border-radius:12px;
+      overflow:auto;
+      color:#8effc1;
+      font-size:14px;
+    }
+
+    /* COLOR BOXES */
+
+    .palette{
+      display:flex;
+      gap:10px;
+      margin-top:15px;
+      flex-wrap:wrap;
+    }
+
+    .color-box{
+      width:80px;
+      height:120px;
+      border-radius:12px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      padding-bottom:10px;
+      font-size:12px;
+      font-weight:bold;
+      color:white;
+    }
+
+    /* TABLE */
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:15px;
+    }
+
+    th,td{
+      border:1px solid rgba(255,255,255,0.2);
+      padding:12px;
+      text-align:center;
+    }
+
+    th{
+      background:#0f3f57;
+    }
+
+    /* MODAL */
+
+    .open-btn{
+      padding:12px 20px;
+      border:none;
+      border-radius:10px;
+      background:#00bcd4;
+      color:white;
+      cursor:pointer;
+      margin-top:20px;
+      font-weight:600;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.6);
+      display:none;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .modal-content{
+      background:white;
+      color:black;
+      width:350px;
+      padding:25px;
+      border-radius:16px;
+      animation:popup .3s ease;
+    }
+
+    .close-btn{
+      margin-top:15px;
+      padding:10px 18px;
+      border:none;
+      background:#ff4d6d;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    @keyframes popup{
+      from{
+        opacity:0;
+        transform:scale(0.7);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    @media(max-width:900px){
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+      body{
+        padding:20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Interactive JavaScript Showcase</h1>
+
+  <!-- PROJECT 1 -->
+
+  <section class="project">
+
+    <h2 class="project-title">Dynamic Color Studio</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Generate Random Colors</h3>
+
+<pre>
+function randomColor(){
+ return '#' + Math.floor(
+ Math.random()*16777215
+ ).toString(16);
+}
+</pre>
+
+      </div>
+
+      <div class="card">
+        <h3>Palette Preview</h3>
+
+        <div class="palette" id="palette"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECT 2 -->
+
+  <section class="project">
+
+    <h2 class="project-title">Smart Table Builder</h2>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Create Table</h3>
+
+<pre>
+const users = [
+ {name:'John'},
+ {name:'Sarah'}
+];
+</pre>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Generated Table</h3>
+
+        <table>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Role</th>
+          </tr>
+
+          <tr>
+            <td>1</td>
+            <td>John</td>
+            <td>Developer</td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>Sarah</td>
+            <td>Designer</td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td>Mark</td>
+            <td>Manager</td>
+          </tr>
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECT 3 -->
+
+  <section class="project">
+
+    <h2 class="project-title">Dialog Component</h2>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Modal Logic</h3>
+
+<pre>
+openBtn.onclick = () =>{
+ modal.style.display='flex';
+}
+</pre>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Live Preview</h3>
+
+        <button class="open-btn" id="openBtn">
+          Open Dialog
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MODAL -->
+
+  <div class="modal" id="modal">
+
+    <div class="modal-content">
+
+      <h2>Interactive Dialog</h2>
+
+      <p style="margin-top:10px;">
+        This is a custom popup component using JavaScript.
+      </p>
+
+      <button class="close-btn" id="closeBtn">
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // COLORS
+
+    const palette = document.getElementById('palette');
+
+    function randomColor(){
+      return '#' + Math.floor(
+      Math.random()*16777215
+      ).toString(16);
+    }
+
+    for(let i=0;i<5;i++){
+
+      const box = document.createElement('div');
+
+      const color = randomColor();
+
+      box.classList.add('color-box');
+
+      box.style.background = color;
+
+      box.innerText = color;
+
+      palette.appendChild(box);
+    }
+
+    // MODAL
+
+    const modal = document.getElementById('modal');
+
+    const openBtn = document.getElementById('openBtn');
+
+    const closeBtn = document.getElementById('closeBtn');
+
+    openBtn.onclick = ()=>{
+      modal.style.display='flex';
+    }
+
+    closeBtn.onclick = ()=>{
+      modal.style.display='none';
+    }
+
+    window.onclick = (e)=>{
+      if(e.target === modal){
+        modal.style.display='none';
+      }
+    }
+
+  </script>
+
+</body>
+</html>
